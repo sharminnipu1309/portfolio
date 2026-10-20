@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nipu Basher - CV</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #111827;
+    font-size: 9pt;
+    line-height: 1.38;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a {
+    color: #0d47a1;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Screen Display: Centered A4 Sheet */
+  @media screen {
+    body {
+      background: #e2e8f0;
+      padding: 24px 16px 40px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .top-toolbar {
+      width: 210mm;
+      max-width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .toolbar-left a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+    }
+    .toolbar-left a:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .toolbar-right {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-action-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      background: #0284c7;
+      color: white;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-action-primary:hover {
+      background: #0369a1;
+    }
+    .btn-action-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-action-secondary:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .cv-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 10mm 15mm 10mm 15mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15), 0 2px 6px rgba(15, 23, 42, 0.08);
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+  }
+
+  /* Print / PDF Engine */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 10mm 15mm 10mm 15mm;
+    }
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .top-toolbar {
+      display: none !important;
+    }
+    .cv-paper {
+      width: 100% !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+  }
+
+  /* CV Header */
+  .header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #0f3460;
+  }
+  .header-left h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #0b192c;
+    margin-bottom: 4px;
+    letter-spacing: -0.4px;
+  }
+
+  /* 2-column aligned contact grid */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    column-gap: 18px;
+    row-gap: 2.5px;
+    font-size: 8.9pt;
+    color: #1f2937;
+    line-height: 1.35;
+  }
+  .contact-item {
+    white-space: nowrap;
+  }
+  .contact-item .label {
+    font-weight: 600;
+    color: #0f172a;
+    display: inline-block;
+    min-width: 52px;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+  .photo-frame {
+    width: 78px;
+    height: 94px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    overflow: hidden;
+    display: inline-block;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .section-heading {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0f3460;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 8px;
+    margin-bottom: 3px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #475569;
+  }
+
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2px;
+    margin-bottom: 2px;
+  }
+  .skills-table td {
+    padding: 1.2px 0;
+    vertical-align: top;
+    font-size: 8.8pt;
+  }
+  .skills-table td.skill-label {
+    width: 132px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .skills-table td.colon {
+    width: 14px;
+    text-align: center;
+    color: #475569;
+  }
+  .skills-table td.skill-val {
+    color: #1f2937;
+  }
+
+  .item-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 3.5px;
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 9pt;
+  }
+  .item-row-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-style: italic;
+    color: #334155;
+    font-size: 8.7pt;
+    margin-bottom: 2px;
+  }
+
+  ul.clean-list {
+    margin-left: 16px;
+    margin-top: 2px;
+    margin-bottom: 3.5px;
+  }
+  ul.clean-list li {
+    font-size: 8.7pt;
+    margin-bottom: 1px;
+    color: #1f2937;
+    line-height: 1.34;
+  }
+
+  .inline-badge {
+    background: #e0e7ff;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 7.6pt;
+    padding: 0.5px 5.5px;
+    border-radius: 3px;
+    margin-left: 5px;
+    font-style: normal;
+    border: 1px solid #c7d2fe;
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Screen Toolbar -->
+  <div class="top-toolbar">
+    <div class="toolbar-left">
+      <a href="portfolio.html">← Back to Portfolio</a>
+    </div>
+    <div class="toolbar-right">
+      <button onclick="window.print()" class="btn-action-secondary">🖨️ Print CV</button>
+      <a href="Nipu_Basher_CV.pdf" download class="btn-action-primary">📥 Download PDF</a>
+    </div>
+  </div>
+
+  <!-- A4 CV Sheet -->
+  <div class="cv-paper">
+    <!-- HEADER -->
+    <div class="header-wrapper">
+      <div class="header-left">
+        <h1>Nipu Basher</h1>
+        <div class="contact-grid">
+          <div class="contact-item"><span class="label">Email:</span> <a href="mailto:sharmin.nipu1309@gmail.com">sharmin.nipu1309@gmail.com</a></div>
+          <div class="contact-item"><span class="label">Mobile:</span> 01823453088</div>
+          <div class="contact-item"><span class="label">GitHub:</span> <a href="https://github.com/sharminnipu1309" target="_blank">github.com/sharminnipu1309</a></div>
+          <div class="contact-item"><span class="label">LinkedIn:</span> <a href="https://www.linkedin.com/in/nipu-basher-134bb025b/" target="_blank">linkedin.com/in/nipu-basher-134bb025b</a></div>
+          <div class="contact-item"><span class="label">Behance:</span> <a href="https://www.behance.net/nipubasher" target="_blank">behance.net/nipubasher</a></div>
+          <div class="contact-item"><span class="label">Location:</span> Uttar Maniknagar, Dhaka, Bangladesh</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="photo-frame">
+          <img src="profile.jpg" alt="Nipu Basher">
+        </div>
+      </div>
+    </div>
+
+    <!-- TECHNICAL SKILLS -->
+    <div class="section-heading">TECHNICAL SKILLS</div>
+    <table class="skills-table">
+      <tr>
+        <td class="skill-label">Programming</td>
+        <td class="colon">:</td>
+        <td class="skill-val">Python, C, JavaScript (ES6+), TypeScript</td>
+      </tr>
+      <tr>
+        <td class="skill-label">Web & Frameworks</td>
+        <td class="colon">:</td>
+        <td class="skill-val">React, Vite, HTML5, CSS3, Supabase, REST APIs</td>
+      </tr>
+      <tr>
+        <td class="skill-label">AI & Automation</td>
+        <td class="colon">:</td>
+        <td class="skill-val">DeepSeek-R1, Qwen2.5-VL (Ollama), Chrome Extensions (Manifest V3), Puppeteer</td>
+      </tr>
+      <tr>
+        <td class="skill-label">Design & Tools</td>
+        <td class="colon">:</td>
+        <td class="skill-val">Figma, FigJam, Canva, Git, GitHub</td>
+      </tr>
+      <tr>
+        <td class="skill-label">UI/UX Specialization</td>
+        <td class="colon">:</td>
+        <td class="skill-val">User Research, Wireframing, Interactive Prototyping, Design Systems, Usability Testing</td>
+      </tr>
+      <tr>
+        <td class="skill-label">Core CS Concepts</td>
+        <td class="colon">:</td>
+        <td class="skill-val">Data Structures, Algorithms, OOP, Software Engineering, Human-Computer Interaction (HCI)</td>
+      </tr>
+      <tr>
+        <td class="skill-label">Soft Skills & Lang</td>
+        <td class="colon">:</td>
+        <td class="skill-val">Analytical Thinking, Problem Solving, Cross-functional Collaboration | English, Bangla</td>
+      </tr>
+    </table>
+
+    <!-- EXPERIENCE -->
+    <div class="section-heading">EXPERIENCE</div>
+    <div class="item-row-top">
+      <span>Academic Projects & Engineering Practice</span>
+      <span>2022 – Present</span>
+    </div>
+    <div class="item-row-sub">
+      <span>East West University</span>
+      <span>Dhaka, Bangladesh</span>
+    </div>
+    <ul class="clean-list">
+      <li>Architected full-stack web applications, Chrome extensions, and HCI research platforms using <strong>React, TypeScript, Python, and Chrome APIs (Manifest V3)</strong>.</li>
+      <li>Conducted empirical model evaluations against academic datasets, interactive prototyping, usability testing, and capstone defense presentations.</li>
+    </ul>
+
+    <!-- PROJECTS -->
+    <div class="section-heading">PROJECTS</div>
+
+    <!-- Project 1: DarkSight -->
+    <div class="item-row-top">
+      <span>DarkSight — AI Deceptive Pattern Detection Extension <span class="inline-badge">Chrome Web Store</span></span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">JavaScript, DeepSeek-R1, Qwen2.5-VL, Puppeteer</span>
+    </div>
+    <div class="item-row-sub">
+      <span>EWU Final Capstone Defense | Store: <a href="https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj" target="_blank">Chrome Web Store Listing</a></span>
+      <span>2026</span>
+    </div>
+    <ul class="clean-list">
+      <li>Published Manifest V3 extension detecting dark patterns in real-time via hybrid regex, DeepSeek-R1, and Qwen2.5-VL with automated UI countermeasures.</li>
+    </ul>
+
+    <!-- Project 2: MindLab Research (Mimtiva) -->
+    <div class="item-row-top" style="margin-top: 3.5px;">
+      <span>MindLab Research (Mimtiva) — Cognitive Psychology Platform</span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">React, TypeScript, Vite, Supabase</span>
+    </div>
+    <div class="item-row-sub">
+      <span>Open Source Research Platform | Repository: <a href="https://github.com/sharminnipu1309/mindlab-research" target="_blank">github.com/sharminnipu1309/mindlab-research</a></span>
+      <span>2026</span>
+    </div>
+    <ul class="clean-list">
+      <li>Architected web platform for cognitive experiments (Hanoi, Corsi, Stroop) featuring reaction-time logging, data persistence, and export pipelines.</li>
+    </ul>
+
+    <!-- Project 3: OneCitizen -->
+    <div class="item-row-top" style="margin-top: 3.5px;">
+      <span>OneCitizen — Government Super App UI/UX Case Study</span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">Figma, Canva</span>
+    </div>
+    <div class="item-row-sub">
+      <span>Group Project | Case Study: <a href="https://www.behance.net/gallery/253588415/OneCitizen-Government-Super-App-UIUX-Case-Study" target="_blank">Behance Project Link</a></span>
+      <span>2026</span>
+    </div>
+    <ul class="clean-list">
+      <li>Designed a unified government super-app concept consolidating citizen identification, civic utilities, and public welfare services through user research and design systems.</li>
+    </ul>
+
+    <!-- EDUCATION -->
+    <div class="section-heading">EDUCATION</div>
+    <div class="item-row-top">
+      <span>East West University</span>
+      <span>Dhaka, Bangladesh</span>
+    </div>
+    <div class="item-row-sub">
+      <span>B.Sc. in Computer Science and Engineering — <strong>CGPA: 3.70 / 4.00</strong> (134 / 140 Credits Completed)</span>
+      <span>2022 – Present</span>
+    </div>
+
+    <div class="item-row-top" style="margin-top: 2.5px;">
+      <span>Motijheel Model School and College (HSC)</span>
+      <span>Dhaka, Bangladesh</span>
+    </div>
+    <div class="item-row-sub">
+      <span>Higher Secondary Certificate (Science) — <strong>GPA: 5.00 / 5.00</strong></span>
+      <span>2021</span>
+    </div>
+
+    <div class="item-row-top" style="margin-top: 2.5px;">
+      <span>National Ideal School (SSC)</span>
+      <span>Dhaka, Bangladesh</span>
+    </div>
+    <div class="item-row-sub">
+      <span>Secondary School Certificate — <strong>GPA: 4.67 / 5.00</strong></span>
+      <span>2019</span>
+    </div>
+
+    <!-- CERTIFICATIONS & HONORS -->
+    <div class="section-heading">CERTIFICATIONS & HONORS</div>
+    <div class="item-row-top">
+      <span>UI UX Design Career Track Program (Ostad Vetted)</span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">Ostad (Batch 53)</span>
+    </div>
+    <ul class="clean-list">
+      <li>Completed professional UI/UX specialization (ID: C46700 / A46694) with top scores: <strong>Assignment: 98.3%</strong>, <strong>Quiz: 100%</strong>.</li>
+      <li>Awarded <strong>Medha Lalon Scholarship</strong> for academic excellence at East West University (2025–2026).</li>
+    </ul>
+
+    <!-- RELEVANT COURSEWORK -->
+    <div class="section-heading">RELEVANT COURSEWORK</div>
+    <ul class="clean-list">
+      <li>Human-Computer Interaction (HCI), Software Testing & Quality Assurance, Software Engineering, Artificial Intelligence</li>
+      <li>Operating Systems, Database Systems, Computer Networks, Data Structures, Algorithms, Object-Oriented Programming</li>
+    </ul>
+  </div>
+
+</body>
+</html>

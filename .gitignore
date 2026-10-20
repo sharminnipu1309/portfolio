@@ -1,0 +1,41 @@
+# Operating system metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Development & Editor settings
+.vscode/
+.idea/
+.agents/
+
+# LaTeX compilation temporaries
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Local preview captures
+portfolio_preview.png
+*_preview.png
+
+# Separate sub-project & presentation assets (kept safe on disk, excluded from portfolio git tracking)
+DarkSight/
+
+# Scratch & test scripts
+scratch/
+*.png.bak
+*.bak
+
+# Local archive & source duplicates (preserved on disk, excluded from website bundle)
+Image..png
+image1.png
+cv image..png
+cv_profile.png
+profile.png
+profile_old.jpg
+signature.jpg
+Resume_Nipu.pdf
+*.tex
