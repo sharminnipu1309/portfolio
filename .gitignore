@@ -8,6 +8,7 @@ Desktop.ini
 .vscode/
 .idea/
 .agents/
+.vercel/
 
 # LaTeX compilation temporaries
 *.aux
@@ -39,3 +40,5 @@ profile_old.jpg
 signature.jpg
 Resume_Nipu.pdf
 *.tex
+
+.vercel

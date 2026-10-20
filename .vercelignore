@@ -1,0 +1,19 @@
+# Ignore heavy non-production directories
+DarkSight/
+scratch/
+.git/
+
+# Ignore raw duplicate images preserved on disk
+Image..png
+image1.png
+cv image..png
+cv_profile.png
+profile.png
+profile_old.jpg
+signature.jpg
+Resume_Nipu.pdf
+*.tex
+*.png.bak
+*.bak
+portfolio_preview.png
+*_preview.png
