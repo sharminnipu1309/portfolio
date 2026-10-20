@@ -31,6 +31,7 @@ scratch/
 *.bak
 
 # Local archive & source duplicates (preserved on disk, excluded from website bundle)
+new image.png
 Image..png
 image1.png
 cv image..png

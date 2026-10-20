@@ -4,6 +4,7 @@ scratch/
 .git/
 
 # Ignore raw duplicate images preserved on disk
+new image.png
 Image..png
 image1.png
 cv image..png
