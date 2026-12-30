@@ -276,6 +276,161 @@
     display: inline-block;
     vertical-align: middle;
   }
+
+  /* Mobile Phone & Tablet Responsive Optimization */
+  @media screen and (max-width: 820px) {
+    body {
+      background: #f1f5f9;
+      padding: 12px 12px 40px 12px;
+      display: block;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .top-toolbar {
+      width: 100%;
+      max-width: 100%;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toolbar-left {
+      width: 100%;
+    }
+    .toolbar-left a {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .toolbar-right {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-action-primary,
+    .btn-action-secondary {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    .cv-paper {
+      width: 100%;
+      max-width: 100%;
+      min-height: auto;
+      background: #ffffff;
+      padding: 22px 16px 28px 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+    .header-wrapper {
+      flex-direction: column-reverse;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+    }
+    .header-left h1 {
+      font-size: 20pt;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .photo-frame {
+      width: 86px;
+      height: 104px;
+      border-radius: 12px;
+      border: 2px solid #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+    }
+    .contact-grid {
+      grid-template-columns: 1fr;
+      row-gap: 6px;
+      text-align: left;
+      font-size: 9pt;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .contact-item {
+      white-space: normal;
+      word-break: break-word;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .contact-item .label {
+      min-width: 58px;
+      color: #0284c7;
+    }
+    .section-heading {
+      font-size: 10pt;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #0284c7;
+      color: #0f3460;
+    }
+    .skills-table,
+    .skills-table tbody,
+    .skills-table tr,
+    .skills-table td {
+      display: block;
+      width: 100%;
+    }
+    .skills-table tr {
+      margin-bottom: 7px;
+    }
+    .skills-table td.skill-label {
+      width: 100%;
+      font-weight: 700;
+      color: #0284c7;
+      font-size: 9pt;
+      padding: 0;
+    }
+    .skills-table td.colon {
+      display: none;
+    }
+    .skills-table td.skill-val {
+      font-size: 8.8pt;
+      color: #334155;
+      padding-left: 0;
+      line-height: 1.4;
+    }
+    .item-row-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      font-size: 9.2pt;
+      margin-top: 8px;
+    }
+    .item-row-top span:last-child {
+      font-size: 8.4pt;
+      color: #0284c7;
+      font-weight: 600;
+    }
+    .item-row-sub {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      font-size: 8.6pt;
+      margin-bottom: 4px;
+    }
+    ul.clean-list {
+      margin-left: 18px;
+      margin-bottom: 6px;
+    }
+    ul.clean-list li {
+      font-size: 8.8pt;
+      line-height: 1.42;
+      margin-bottom: 3px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -300,10 +455,11 @@
         <div class="contact-grid">
           <div class="contact-item"><span class="label">Email:</span> <a href="mailto:sharmin.nipu1309@gmail.com">sharmin.nipu1309@gmail.com</a></div>
           <div class="contact-item"><span class="label">Mobile:</span> 01823453088</div>
-          <div class="contact-item"><span class="label">GitHub:</span> <a href="https://github.com/sharminnipu1309" target="_blank">github.com/sharminnipu1309</a></div>
+          <div class="contact-item"><span class="label">Portfolio:</span> <a href="https://nipubasher.vercel.app" target="_blank">nipubasher.vercel.app</a></div>
           <div class="contact-item"><span class="label">LinkedIn:</span> <a href="https://www.linkedin.com/in/nipu-basher-134bb025b/" target="_blank">linkedin.com/in/nipu-basher-134bb025b</a></div>
+          <div class="contact-item"><span class="label">GitHub:</span> <a href="https://github.com/sharminnipu1309" target="_blank">github.com/sharminnipu1309</a></div>
           <div class="contact-item"><span class="label">Behance:</span> <a href="https://www.behance.net/nipubasher" target="_blank">behance.net/nipubasher</a></div>
-          <div class="contact-item"><span class="label">Location:</span> Uttar Maniknagar, Dhaka, Bangladesh</div>
+          <div class="contact-item" style="grid-column: 1 / -1;"><span class="label">Location:</span> Uttar Maniknagar, Dhaka, Bangladesh</div>
         </div>
       </div>
       <div class="header-right">
@@ -313,149 +469,142 @@
       </div>
     </div>
 
-    <!-- TECHNICAL SKILLS -->
-    <div class="section-heading">TECHNICAL SKILLS</div>
+    <!-- PROFESSIONAL SUMMARY -->
+    <div class="section-heading">PROFESSIONAL SUMMARY</div>
+    <p style="font-size: 8.75pt; color: #1f2937; line-height: 1.4; margin: 2px 0 3px 0;">
+      Computer Science and Engineering student at East West University with a strong interest in Human-Computer Interaction (HCI), UX research, and user-centered design. Focused on understanding how people interact with technology and improving digital experiences. Has gained experience in research, UI/UX design, usability evaluation, and software development through academic and collaborative projects, with strong analytical and problem-solving skills.
+    </p>
+
+    <!-- TECHNICAL & PROFESSIONAL SKILLS -->
+    <div class="section-heading">TECHNICAL & PROFESSIONAL SKILLS</div>
     <table class="skills-table">
+      <tr>
+        <td class="skill-label">UX & HCI</td>
+        <td class="colon">:</td>
+        <td class="skill-val">UX Research, User-Centered Design, Wireframing, Interactive Prototyping, Usability Testing</td>
+      </tr>
+      <tr>
+        <td class="skill-label">Design Tools</td>
+        <td class="colon">:</td>
+        <td class="skill-val">Figma, FigJam, Canva</td>
+      </tr>
       <tr>
         <td class="skill-label">Programming</td>
         <td class="colon">:</td>
-        <td class="skill-val">Python, C, JavaScript (ES6+), TypeScript</td>
+        <td class="skill-val">Python, C, C++, Java, JavaScript, TypeScript</td>
       </tr>
       <tr>
-        <td class="skill-label">Web & Frameworks</td>
+        <td class="skill-label">Web Technologies</td>
         <td class="colon">:</td>
-        <td class="skill-val">React, Vite, HTML5, CSS3, Supabase, REST APIs</td>
+        <td class="skill-val">HTML, CSS, React, Vite, Supabase</td>
       </tr>
       <tr>
-        <td class="skill-label">AI & Automation</td>
+        <td class="skill-label">AI & Dev Tools</td>
         <td class="colon">:</td>
-        <td class="skill-val">DeepSeek-R1, Qwen2.5-VL (Ollama), Chrome Extensions (Manifest V3), Puppeteer</td>
+        <td class="skill-val">Git, GitHub, Chrome Extension APIs, Ollama</td>
       </tr>
       <tr>
-        <td class="skill-label">Design & Tools</td>
+        <td class="skill-label">CS Fundamentals</td>
         <td class="colon">:</td>
-        <td class="skill-val">Figma, FigJam, Canva, Git, GitHub</td>
+        <td class="skill-val">Algorithms, Data Structures, Object-Oriented Programming</td>
       </tr>
       <tr>
-        <td class="skill-label">UI/UX Specialization</td>
+        <td class="skill-label">Strengths & Lang</td>
         <td class="colon">:</td>
-        <td class="skill-val">User Research, Wireframing, Interactive Prototyping, Design Systems, Usability Testing</td>
-      </tr>
-      <tr>
-        <td class="skill-label">Core CS Concepts</td>
-        <td class="colon">:</td>
-        <td class="skill-val">Data Structures, Algorithms, OOP, Software Engineering, Human-Computer Interaction (HCI)</td>
-      </tr>
-      <tr>
-        <td class="skill-label">Soft Skills & Lang</td>
-        <td class="colon">:</td>
-        <td class="skill-val">Analytical Thinking, Problem Solving, Cross-functional Collaboration | English, Bangla</td>
+        <td class="skill-val">Analytical Thinking, Problem-Solving | Bangla, English</td>
       </tr>
     </table>
 
-    <!-- EXPERIENCE -->
-    <div class="section-heading">EXPERIENCE</div>
-    <div class="item-row-top">
-      <span>Academic Projects & Engineering Practice</span>
-      <span>2022 – Present</span>
-    </div>
-    <div class="item-row-sub">
-      <span>East West University</span>
-      <span>Dhaka, Bangladesh</span>
-    </div>
-    <ul class="clean-list">
-      <li>Architected full-stack web applications, Chrome extensions, and HCI research platforms using <strong>React, TypeScript, Python, and Chrome APIs (Manifest V3)</strong>.</li>
-      <li>Conducted empirical model evaluations against academic datasets, interactive prototyping, usability testing, and capstone defense presentations.</li>
-    </ul>
-
     <!-- PROJECTS -->
-    <div class="section-heading">PROJECTS</div>
+    <div class="section-heading">SELECTED ACADEMIC, RESEARCH & DESIGN PROJECTS</div>
 
     <!-- Project 1: DarkSight -->
     <div class="item-row-top">
-      <span>DarkSight — AI Deceptive Pattern Detection Extension <span class="inline-badge">Chrome Web Store</span></span>
-      <span style="font-weight: normal; font-style: italic; color: #475569;">JavaScript, DeepSeek-R1, Qwen2.5-VL, Puppeteer</span>
+      <span>DarkSight — AI-Assisted Dark Pattern Detection Browser Extension <span class="inline-badge">Chrome Web Store</span></span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">2026</span>
     </div>
     <div class="item-row-sub">
-      <span>EWU Final Capstone Defense | Store: <a href="https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj" target="_blank">Chrome Web Store Listing</a></span>
-      <span>2026</span>
+      <span><a href="https://github.com/tashfinn/DarkSight" target="_blank">GitHub Repository</a> &bull; <a href="https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj" target="_blank">Chrome Web Store Listing</a></span>
+      <span>Capstone Research Project</span>
     </div>
     <ul class="clean-list">
-      <li>Published Manifest V3 extension detecting dark patterns in real-time via hybrid regex, DeepSeek-R1, and Qwen2.5-VL with automated UI countermeasures.</li>
+      <li>Collaborative capstone research project exploring the detection of deceptive UI patterns and ways to help users recognize manipulative online experiences.</li>
     </ul>
 
     <!-- Project 2: MindLab Research (Mimtiva) -->
     <div class="item-row-top" style="margin-top: 3.5px;">
-      <span>MindLab Research (Mimtiva) — Cognitive Psychology Platform</span>
-      <span style="font-weight: normal; font-style: italic; color: #475569;">React, TypeScript, Vite, Supabase</span>
+      <span>MindLab Research (Mimtiva) — Cognitive Psychology Research Platform</span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">2026</span>
     </div>
     <div class="item-row-sub">
-      <span>Open Source Research Platform | Repository: <a href="https://github.com/sharminnipu1309/mindlab-research" target="_blank">github.com/sharminnipu1309/mindlab-research</a></span>
-      <span>2026</span>
+      <span><a href="https://github.com/sharminnipu1309/mindlab-research" target="_blank">github.com/sharminnipu1309/mindlab-research</a></span>
+      <span>React, TypeScript, Vite, Supabase</span>
     </div>
     <ul class="clean-list">
-      <li>Architected web platform for cognitive experiments (Hanoi, Corsi, Stroop) featuring reaction-time logging, data persistence, and export pipelines.</li>
+      <li>Contributed to a web-based research platform supporting cognitive experiments and participant response analysis.</li>
     </ul>
 
     <!-- Project 3: OneCitizen -->
     <div class="item-row-top" style="margin-top: 3.5px;">
       <span>OneCitizen — Government Super App UI/UX Case Study</span>
-      <span style="font-weight: normal; font-style: italic; color: #475569;">Figma, Canva</span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">2026</span>
     </div>
     <div class="item-row-sub">
-      <span>Group Project | Case Study: <a href="https://www.behance.net/gallery/253588415/OneCitizen-Government-Super-App-UIUX-Case-Study" target="_blank">Behance Project Link</a></span>
-      <span>2026</span>
+      <span><a href="https://www.behance.net/gallery/253588415/OneCitizen-Government-Super-App-UIUX-Case-Study" target="_blank">Behance Project Link</a></span>
+      <span>Figma, FigJam, Canva</span>
     </div>
     <ul class="clean-list">
-      <li>Designed a unified government super-app concept consolidating citizen identification, civic utilities, and public welfare services through user research and design systems.</li>
+      <li>Collaborated on a user-centered design concept bringing essential government and citizen services together in one platform.</li>
     </ul>
 
     <!-- EDUCATION -->
     <div class="section-heading">EDUCATION</div>
     <div class="item-row-top">
-      <span>East West University</span>
-      <span>Dhaka, Bangladesh</span>
+      <span>East West University — Dhaka, Bangladesh</span>
+      <span>2022–2026</span>
     </div>
     <div class="item-row-sub">
-      <span>B.Sc. in Computer Science and Engineering — <strong>CGPA: 3.70 / 4.00</strong> (134 / 140 Credits Completed)</span>
-      <span>2022 – Present</span>
+      <span>B.Sc. in Computer Science and Engineering — <strong>CGPA: 3.71/4.00</strong> (137 of 140 credits completed; final 3-credit result pending.)</span>
+      <span></span>
     </div>
 
     <div class="item-row-top" style="margin-top: 2.5px;">
-      <span>Motijheel Model School and College (HSC)</span>
-      <span>Dhaka, Bangladesh</span>
-    </div>
-    <div class="item-row-sub">
-      <span>Higher Secondary Certificate (Science) — <strong>GPA: 5.00 / 5.00</strong></span>
+      <span>Motijheel Model School and College</span>
       <span>2021</span>
     </div>
+    <div class="item-row-sub">
+      <span>Higher Secondary Certificate (HSC), Science — <strong>GPA: 5.00/5.00</strong></span>
+      <span></span>
+    </div>
 
     <div class="item-row-top" style="margin-top: 2.5px;">
-      <span>National Ideal School (SSC)</span>
-      <span>Dhaka, Bangladesh</span>
-    </div>
-    <div class="item-row-sub">
-      <span>Secondary School Certificate — <strong>GPA: 4.67 / 5.00</strong></span>
+      <span>National Ideal School</span>
       <span>2019</span>
     </div>
+    <div class="item-row-sub">
+      <span>Secondary School Certificate (SSC) — <strong>GPA: 4.67/5.00</strong></span>
+      <span></span>
+    </div>
 
-    <!-- CERTIFICATIONS & HONORS -->
-    <div class="section-heading">CERTIFICATIONS & HONORS</div>
+    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <div class="section-heading">CERTIFICATIONS & ACHIEVEMENTS</div>
     <div class="item-row-top">
-      <span>UI UX Design Career Track Program (Ostad Vetted)</span>
-      <span style="font-weight: normal; font-style: italic; color: #475569;">Ostad (Batch 53)</span>
+      <span>UI/UX Design Career Track Program — Ostad (Vetted), Batch 53</span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">Assignment: 98.3% | Quiz: 100%</span>
+    </div>
+    <div class="item-row-top" style="margin-top: 3px;">
+      <span>Medha Lalon Scholarship — East West University</span>
+      <span style="font-weight: normal; font-style: italic; color: #475569;">2025–2026 (One Academic Year)</span>
     </div>
     <ul class="clean-list">
-      <li>Completed professional UI/UX specialization (ID: C46700 / A46694) with top scores: <strong>Assignment: 98.3%</strong>, <strong>Quiz: 100%</strong>.</li>
-      <li>Awarded <strong>Medha Lalon Scholarship</strong> for academic excellence at East West University (2025–2026).</li>
+      <li>Awarded for academic excellence at East West University.</li>
     </ul>
 
     <!-- RELEVANT COURSEWORK -->
     <div class="section-heading">RELEVANT COURSEWORK</div>
-    <ul class="clean-list">
-      <li>Human-Computer Interaction (HCI), Software Testing & Quality Assurance, Software Engineering, Artificial Intelligence</li>
-      <li>Operating Systems, Database Systems, Computer Networks, Data Structures, Algorithms, Object-Oriented Programming</li>
-    </ul>
+    <p style="font-size: 8.7pt; color: #1f2937; line-height: 1.4; margin-top: 2px;">
+      Human-Computer Interaction, Software Testing & Quality Assurance, Software Engineering, Artificial Intelligence, Algorithms, Data Structures, Database Systems, Operating Systems.
+    </p>
   </div>
 
 </body>

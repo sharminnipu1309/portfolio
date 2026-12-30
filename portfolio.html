@@ -13,6 +13,7 @@
 
   <!-- OpenGraph Metadata (LinkedIn, Facebook, Discord) -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nipubasher.vercel.app">
   <meta property="og:title" content="Nipu Basher — UI/UX Designer & Creative Engineer">
   <meta property="og:description" content="Portfolio of Nipu Basher — UI/UX Designer and CSE student at East West University. Designing intuitive user experiences, accessible design systems, and frontend digital products.">
   <meta property="og:image" content="preview.png">
@@ -1116,11 +1117,57 @@
       .container { padding: 0 18px; }
       .brand-name { font-size: 1.02rem; }
       .logo-avatar { width: 38px; height: 38px; }
-      .hero-title { font-size: 2.15rem; }
+      .hero-title { font-size: 2.2rem; }
       .services-grid { grid-template-columns: 1fr; }
-      .float-card { display: none; }
-      .unified-cred-card { padding: 26px 20px; }
+      .hero-visual {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+      .hero-img-wrapper {
+        max-width: 320px;
+        height: 380px;
+        margin: 0 auto;
+      }
+      .float-cards-container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 320px;
+        margin: 14px auto 0 auto;
+      }
+      .float-card {
+        position: static;
+        display: flex;
+        max-width: 100%;
+        width: 100%;
+        animation: none;
+        transform: none;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        padding: 11px 14px;
+        background: #ffffff;
+      }
+      .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .hero-cta-group .btn-pill {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        padding: 12px 20px;
+      }
+      .unified-cred-card { padding: 24px 18px; }
       .compact-cred-item { padding: 14px 14px; }
+    }
+    @media (min-width: 641px) {
+      .float-cards-container {
+        display: contents;
+      }
     }
   </style>
 </head>
@@ -1207,7 +1254,7 @@
           </h1>
 
           <p class="hero-desc">
-            Hi, I'm <strong>Nipu Basher</strong> — a Computer Science student at East West University passionate about crafting human-centered UI/UX designs, accessible design systems, and frontend browser applications that solve real-world problems.
+            Hi, I'm <strong>Nipu Basher</strong> — a Computer Science and Engineering student at East West University focused on Human-Computer Interaction (HCI), UX research, and user-centered design. I build thoughtful digital experiences grounded in research, usability evaluation, and clean software engineering.
           </p>
 
           <div class="hero-cta-group">
@@ -1227,27 +1274,29 @@
           </div>
 
           <!-- Floating Badges focused on design & engineering skills -->
-          <div class="float-card float-card-1">
-            <div class="float-card-icon icon-blue">💡</div>
-            <div class="float-card-content">
-              <h4>Human-Centered UX</h4>
-              <p>User research & usability testing</p>
+          <div class="float-cards-container">
+            <div class="float-card float-card-1">
+              <div class="float-card-icon icon-blue">💡</div>
+              <div class="float-card-content">
+                <h4>Human-Centered UX</h4>
+                <p>User research & usability testing</p>
+              </div>
             </div>
-          </div>
 
-          <div class="float-card float-card-2">
-            <div class="float-card-icon icon-yellow">🚀</div>
-            <div class="float-card-content">
-              <h4>Chrome Store Tool</h4>
-              <p>DarkSight AI Deceptive Pattern Extension</p>
+            <div class="float-card float-card-2">
+              <div class="float-card-icon icon-yellow">🚀</div>
+              <div class="float-card-content">
+                <h4>Chrome Store Tool</h4>
+                <p>DarkSight AI Deceptive Pattern Extension</p>
+              </div>
             </div>
-          </div>
 
-          <div class="float-card float-card-3">
-            <div class="float-card-icon icon-purple">🎨</div>
-            <div class="float-card-content">
-              <h4>Design Systems</h4>
-              <p>Figma components, tokens & UI</p>
+            <div class="float-card float-card-3">
+              <div class="float-card-icon icon-purple">🎨</div>
+              <div class="float-card-content">
+                <h4>Design Systems</h4>
+                <p>Figma components, tokens & UI</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1262,12 +1311,15 @@
           <div class="tool-chip"><span class="tool-dot" style="background:#a259ff;"></span> Figma</div>
           <div class="tool-chip"><span class="tool-dot" style="background:#ff7262;"></span> FigJam</div>
           <div class="tool-chip"><span class="tool-dot" style="background:#00c4cc;"></span> Canva</div>
-          <div class="tool-chip"><span class="tool-dot" style="background:#61dafb;"></span> React</div>
+          <div class="tool-chip"><span class="tool-dot" style="background:#3776ab;"></span> Python</div>
+          <div class="tool-chip"><span class="tool-dot" style="background:#00599c;"></span> C / C++</div>
+          <div class="tool-chip"><span class="tool-dot" style="background:#ea2d2e;"></span> Java</div>
           <div class="tool-chip"><span class="tool-dot" style="background:#3178c6;"></span> TypeScript</div>
+          <div class="tool-chip"><span class="tool-dot" style="background:#61dafb;"></span> React</div>
           <div class="tool-chip"><span class="tool-dot" style="background:#bd34fe;"></span> Vite</div>
           <div class="tool-chip"><span class="tool-dot" style="background:#3ecf8e;"></span> Supabase</div>
-          <div class="tool-chip"><span class="tool-dot" style="background:#4285f4;"></span> Chrome APIs (MV3)</div>
-          <div class="tool-chip"><span class="tool-dot" style="background:#3776ab;"></span> Python</div>
+          <div class="tool-chip"><span class="tool-dot" style="background:#4285f4;"></span> Chrome APIs</div>
+          <div class="tool-chip"><span class="tool-dot" style="background:#0f172a;"></span> Ollama</div>
           <div class="tool-chip"><span class="tool-dot" style="background:#f05032;"></span> Git & GitHub</div>
         </div>
       </div>
@@ -1356,10 +1408,10 @@
             <h5>Meet Your Designer</h5>
             <h2>Hi, I'm Nipu! 👋</h2>
             <p>
-              I am a final-year Computer Science & Engineering student at East West University. While I have the technical foundations to write clean code and build browser applications, my true passion lies in <strong>UI/UX Design</strong>.
+              I am a Computer Science &amp; Engineering student at East West University (CGPA <strong>3.71/4.00</strong>, 137 of 140 credits completed; final 3-credit result pending) with a strong interest in <strong>HCI, UX research, and user-centered design</strong>.
             </p>
             <p style="font-size: 0.9rem; margin-top: -10px; margin-bottom: 22px; opacity: 0.9;">
-              I love discovering why users struggle, crafting accessible wireframes, and turning raw ideas into delightful products that feel effortless to use.
+              I focus on understanding how people interact with technology, evaluating usability, and combining research with software engineering to improve digital experiences.
             </p>
             <a href="#contact" class="btn-white" id="banner-btn-contact">
               Let's Connect & Collaborate
@@ -1371,8 +1423,8 @@
             <div class="stat-pill">
               <span class="stat-pill-icon">🎓</span>
               <div class="stat-pill-text">
-                <strong>B.Sc. in CSE</strong>
-                <span>East West University (Senior Year)</span>
+                <strong>B.Sc. in CSE (2022–2026)</strong>
+                <span>CGPA 3.71/4.00 &bull; 137/140 Credits</span>
               </div>
             </div>
 
@@ -1380,7 +1432,7 @@
               <span class="stat-pill-icon">🏆</span>
               <div class="stat-pill-text">
                 <strong>Medha Lalon Scholar</strong>
-                <span>East West University Merit Honor</span>
+                <span>EWU Merit Honor (2025–2026)</span>
               </div>
             </div>
 
@@ -1425,17 +1477,20 @@
             <div class="project-body">
               <h3 class="project-title">DarkSight — AI Dark Pattern Detection</h3>
               <div class="project-tech-tags">
-                <span class="tech-tag">JavaScript (MV3)</span>
-                <span class="tech-tag">DeepSeek-R1</span>
-                <span class="tech-tag">Qwen2.5-VL</span>
-                <span class="tech-tag">Puppeteer</span>
+                <span class="tech-tag">Chrome Extension APIs</span>
+                <span class="tech-tag">Ollama</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">AI Detection</span>
               </div>
               <p class="project-desc">
-                A published Chrome Web Store extension that detects deceptive e-commerce patterns in real time using hybrid regex heuristics, local LLM text reasoning, and multimodal screenshot vision with active UI countermeasures.
+                Collaborative capstone research project exploring the detection of deceptive UI patterns and ways to help users recognize manipulative online experiences.
               </p>
-              <div class="project-footer">
+              <div class="project-footer" style="gap: 8px; flex-wrap: wrap;">
                 <a href="https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj" target="_blank" class="project-link-btn" id="btn-project-darksight">
-                  <span>Visit Chrome Store</span> &rarr;
+                  <span>Chrome Store</span> &rarr;
+                </a>
+                <a href="https://github.com/tashfinn/DarkSight" target="_blank" class="project-link-btn" id="btn-project-darksight-github">
+                  <span>GitHub Repo</span> &rarr;
                 </a>
               </div>
             </div>
@@ -1456,7 +1511,7 @@
                 <span class="tech-tag">Supabase</span>
               </div>
               <p class="project-desc">
-                An open-source cognitive psychology research platform supporting browser experiments (Tower of Hanoi, Corsi Block, Stroop Effect) with millisecond telemetry, participant state persistence, and researcher analytics dashboards.
+                Contributed to a web-based research platform supporting cognitive experiments (Tower of Hanoi, Corsi Block, Stroop Effect) and participant response analysis.
               </p>
               <div class="project-footer">
                 <a href="https://github.com/sharminnipu1309/mindlab-research" target="_blank" class="project-link-btn" id="btn-project-mimtiva">
@@ -1481,7 +1536,7 @@
                 <span class="tech-tag">Prototyping</span>
               </div>
               <p class="project-desc">
-                An end-to-end citizen super-app concept consolidating digital identity, municipal utility billing, and civic welfare into a unified, high-usability mobile design system backed by rigorous user interviews.
+                Collaborated on a user-centered design concept bringing essential government and citizen services together into one cohesive platform using Figma, FigJam, and Canva.
               </p>
               <div class="project-footer">
                 <a href="https://www.behance.net/gallery/253588415/OneCitizen-Government-Super-App-UIUX-Case-Study" target="_blank" class="project-link-btn" id="btn-project-onecitizen">
@@ -1518,8 +1573,8 @@
               <div class="compact-cred-icon" style="background:#e0f2fe; color:#0284c7;">🏛️</div>
               <div class="compact-cred-text">
                 <h4>East West University</h4>
-                <div class="sub">B.Sc. in Computer Science & Engineering (2022 – Present)</div>
-                <p>Major in Computer Science &bull; Human-Computer Interaction & Software Engineering</p>
+                <div class="sub">B.Sc. in Computer Science &amp; Engineering (2022–2026)</div>
+                <p><strong>CGPA: 3.71/4.00</strong> &bull; 137 of 140 credits completed; final 3-credit result pending.</p>
               </div>
             </div>
 
@@ -1528,8 +1583,8 @@
               <div class="compact-cred-icon" style="background:#fef3c7; color:#d97706;">🏆</div>
               <div class="compact-cred-text">
                 <h4>Medha Lalon Scholarship</h4>
-                <div class="sub">East West University Merit Honor (2025 – 2026)</div>
-                <p>Awarded prestigious merit scholarship for academic excellence</p>
+                <div class="sub">East West University Merit Honor (2025–2026)</div>
+                <p>Awarded for academic excellence (One Academic Year)</p>
               </div>
             </div>
 
@@ -1538,18 +1593,18 @@
               <div class="compact-cred-icon" style="background:#f3e8ff; color:#7e22ce;">🎨</div>
               <div class="compact-cred-text">
                 <h4>UI/UX Design Track (Ostad Vetted)</h4>
-                <div class="sub">Batch 53 Specialization (ID: C46700 / A46694)</div>
-                <p>Top scores: <strong>Assignment 98.3%</strong>, <strong>Quiz 100%</strong> in Figma & UX</p>
+                <div class="sub">Batch 53 Specialization</div>
+                <p>Assignment Score: <strong>98.3%</strong> &bull; Quiz Score: <strong>100%</strong></p>
               </div>
             </div>
 
-            <!-- Item 4: Capstone Defense -->
+            <!-- Item 4: HSC & SSC -->
             <div class="compact-cred-item">
-              <div class="compact-cred-icon" style="background:#dcfce7; color:#15803d;">🚀</div>
+              <div class="compact-cred-icon" style="background:#dcfce7; color:#15803d;">📚</div>
               <div class="compact-cred-text">
-                <h4>Capstone Defense Project</h4>
-                <div class="sub">DarkSight AI Extension (Final Defense 2026)</div>
-                <p>Built & defended browser defense tool published on Chrome Store</p>
+                <h4>HSC &amp; SSC Academic Record</h4>
+                <div class="sub">Motijheel Model (2021) &bull; National Ideal (2019)</div>
+                <p>HSC (Science): <strong>GPA 5.00/5.00</strong> &bull; SSC: <strong>GPA 4.67/5.00</strong></p>
               </div>
             </div>
           </div>

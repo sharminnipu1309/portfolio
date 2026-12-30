@@ -2,13 +2,13 @@
 
 Welcome to my personal portfolio repository!
 
-I am **Nipu Basher**, a final-year Computer Science & Engineering student at East West University passionate about human-centered **UI/UX Design**, accessible design systems, and frontend engineering.
+I am **Nipu Basher**, a Computer Science & Engineering student at East West University focused on **Human-Computer Interaction (HCI)**, UX research, and user-centered design. Live site: **[nipubasher.vercel.app](https://nipubasher.vercel.app)**.
 
 ## 🌟 Featured Projects
 
-* **[DarkSight](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)** — AI Deceptive Pattern Detection & Countermeasures Chrome Extension (Published on Chrome Web Store).
-* **[MindLab Research (Mimtiva)](https://github.com/sharminnipu1309/mindlab-research)** — Cognitive Psychology Research Platform built with React, TypeScript, Vite, and Supabase.
-* **[OneCitizen Super App](https://www.behance.net/gallery/253588415/OneCitizen-Government-Super-App-UIUX-Case-Study)** — Unified citizen identity, utilities, and civic welfare UI/UX case study on Behance.
+* **[DarkSight](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)** ([GitHub](https://github.com/tashfinn/DarkSight)) — AI-Assisted Dark Pattern Detection Browser Extension (Capstone Research Project).
+* **[MindLab Research (Mimtiva)](https://github.com/sharminnipu1309/mindlab-research)** — Cognitive Psychology Research Platform supporting cognitive experiments and participant response analysis.
+* **[OneCitizen Super App](https://www.behance.net/gallery/253588415/OneCitizen-Government-Super-App-UIUX-Case-Study)** — Government Super App UI/UX Case Study on Behance.
 
 ## 📁 Structure
 
